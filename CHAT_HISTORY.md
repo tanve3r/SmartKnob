@@ -4,6 +4,13 @@ Saved copy of the chat that created this project (26 December 2026). It has the 
 
 **To continue in VS Code:** open this folder, start a new chat, attach this file (`#CHAT_HISTORY.md`) and say what you want next. For the current state of the project, see [README.md](README.md).
 
+## Where things stand
+
+- **Working folder:** this repository. The chat below was held in an earlier copy of the project (`NewSmartknob`), so make new changes here.
+- **Built:** final-product PCBs, prototype PCBs with Gerbers, ESP-IDF prototype firmware 1.1.0 ([prototype/firmware](prototype/firmware)), the SmartKnob Studio laptop app ([app](app/README.md)) and the guides.
+- **Not tested on hardware:** no board has been manufactured, and neither the firmware nor the app has run against a real ESP32.
+- **Next:** buy the missing parts ([inventory](prototype/INVENTORY.md)), flash the DevKitC once over USB, then follow the [step-by-step guide](prototype/STEP_BY_STEP.md), starting with Phase 0 and Phase 3b.
+
 
 ---
 
@@ -174,7 +181,7 @@ First I need to know what you already ordered. I pre-ticked the items from your 
 
 ## You
 
-[newschematics.png](file:///c%3A/TanUsage/Personal/smart_home_motherboard/newschematics.png) [invoice_3594764.pdf](file:///c%3A/Users/taa1kor/Downloads/invoice_3594764.pdf) [invoice_3567945.pdf](file:///c%3A/Users/taa1kor/Downloads/invoice_3567945.pdf)
+newschematics.png invoice_3594764.pdf invoice_3567945.pdf
 
 ---
 
@@ -193,7 +200,7 @@ First I need to know what you already ordered. I pre-ticked the items from your 
 
 ## You
 
-[invoice.pdf](file:///c%3A/Users/taa1kor/Downloads/invoice.pdf) [invoice (1).pdf](file:///c%3A/Users/taa1kor/Downloads/invoice%20%281%29.pdf)
+invoice.pdf invoice (1).pdf
 
 ---
 
@@ -252,7 +259,7 @@ This is the usual Arduino quirk: it generates function declarations above the `I
 one question is for atomberg kind of fans which already has ir sensor it wont need fan driver right ?
 next what about poc board we dont need fan pcb right
 Also what about the ino files we could have done a platform io project and added folder structure and files and sensors like a simple architecture right ?
-C:\TanUsage\BSH\UPlus\T17_Unlimited_Plus_MB\app\prog\app_modules
+(a work project folder; path removed)
 Also last one give me the top and bottom png of both protoype and final product
 Also some block diagram as well
 Also some final image how would it look like
@@ -260,7 +267,7 @@ Also some final image how would it look like
 one question is for atomberg kind of fans which already has ir sensor it wont need fan driver right ?
 next what about poc board we dont need fan pcb right
 Also what about the ino files we could have done a platform io project and added folder structure and files and sensors like a simple architecture right ?
-C:\TanUsage\BSH\UPlus\T17_Unlimited_Plus_MB\app\prog\app_modules
+(a work project folder; path removed)
 Also last one give me the top and bottom png of both protoype and final product
 Also some block diagram as well
 Also some final image how final roduct with casing would look like
@@ -390,3 +397,48 @@ The firmware-layers diagram is out of date. I'll find its generator.
 Diagrams updated. Next I'll write the app README and add two screenshots to the docs.
 
 All tests pass and a from-scratch firmware build is warning-free. Last steps: stop the server, check the doc links, remove temporary files and refresh the chat history.
+
+I built **SmartKnob Studio**, a laptop app for your prototype board. It runs in Edge: double-click [Start SmartKnob Studio.cmd](<app/Start SmartKnob Studio.cmd>). Without a board, click **Try the demo**.
+
+![Dashboard](docs/images/app-dashboard.png)
+
+**What it does**
+- **Dashboard:** fan speed, temperature, humidity, CO2 with an "open the windows" warning, history chart and CSV export.
+- **Automation:** up to 8 on/off rules by day and time, each setting a speed, holding a temperature or switching off. The schedule runs on the knob, so the laptop can be off.
+- **Wi-Fi:** scans for networks and sends your chosen name and password to the ESP32.
+- **Firmware update:** over Bluetooth or Wi-Fi. The knob keeps the old version if the new one fails to start.
+- **Fan & remote:** choose the fan type and learn your fan's remote keys.
+
+**Firmware changes**
+- It now has Bluetooth pairing with a 6-digit code, Wi-Fi setup, updates over the air and the schedule.
+- The app replaces the old hotspot web page.
+- The knob now keeps controlling the fan on most screens and restores the last mode and speed after a power cut.
+
+**What's tested**
+The firmware builds with no warnings. The app passes its tests in demo mode and against a fake Bluetooth connection, and the knob logic tests pass.
+
+**Nothing has run on a real ESP32 yet.** I expect the first Windows pairing to be the most likely thing to need fixing.
+
+**When your board is ready**
+1. Flash it **once over USB**; this sets up the space that later updates need.
+2. Follow Phase 3b in the [step-by-step guide](prototype/STEP_BY_STEP.md). You can do it with just the DevKitC, before ordering the PCB.
+
+The app works with the prototype firmware only, not yet with the M5Stack Dial firmware for the final product. The update file is not signed and travels unencrypted over Wi-Fi, so use your home network. Details are in the [app guide](app/README.md).
+
+---
+
+## You
+
+iam planning to work from here can you update the chat history .md C:\TanUsage\Personal\smart_home_motherboard\NewSmartknob\repository\SmartKnob
+
+---
+
+## Assistant
+
+I'll look at that folder first to see what's in it.
+
+---
+
+## You
+
+just compare did i miss anything in that folder C:\TanUsage\Personal\smart_home_motherboard\NewSmartknob\repository\SmartKnob so that when i delete this changes locally its available on git
