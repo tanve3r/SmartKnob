@@ -1,0 +1,38 @@
+Qty,References,Value,Manufacturer part / description,Footprint,Fit,Note
+1,J1,DevKitC-1 left (J1),"1x22 female header, cut from your strips",PinSocket_1x22_P2.54mm_Vertical,yes,
+1,J3,DevKitC-1 right (J3),"1x22 female header, cut from your strips",PinSocket_1x22_P2.54mm_Vertical,yes,
+1,C1,10uF,10uF 100V electrolytic (in stock),CP_Radial_D6.3mm_P2.50mm,yes,
+2,C2 C3,100nF,100nF disc (in stock),C_Disc_D5.0mm_W2.5mm_P5.00mm,yes,
+1,JP1,HLK 3V3 link,1x2 male header,PinHeader_1x02_P2.54mm_Vertical,yes,Fit only when powered from the mains board; never with USB connected
+2,D5 D1,green,5 mm green LED (in stock),LED_D5.0mm,yes,
+5,R14 R10 R11 R12 R13,330R,330R (in stock),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,yes,
+1,J10,OLED socket A,"1x4 female header, cut from your strips",PinSocket_1x04_P2.54mm_Vertical,yes,Use if your OLED reads GND VCC SCL SDA
+1,J11,OLED socket B,"1x4 female header, cut from your strips",PinSocket_1x04_P2.54mm_Vertical,yes,Use if your OLED reads VCC GND SCL SDA
+1,J12,BME280 socket,"1x4 female header, cut from your strips",PinSocket_1x04_P2.54mm_Vertical,yes,
+1,J13,BME280 cable,JST-XH 4-pin socket + cable (in stock),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,yes,
+1,J14,DS3231 socket,"1x6 female header, cut from your strips",PinSocket_1x06_P2.54mm_Vertical,yes,
+1,J15,DS3231 cable,JST-XH 4-pin socket + cable (in stock),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,yes,
+1,J16,SCD41 socket,"1x4 female header, cut from your strips",PinSocket_1x04_P2.54mm_Vertical,yes,
+1,J17,SCD41 cable,JST-XH 4-pin socket + cable (in stock),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,yes,
+3,R2 R3 R4,4.7k,4.7k (in stock),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,yes,
+1,J18,DS18B20 socket,"1x3 female header, cut from your strips",PinSocket_1x03_P2.54mm_Vertical,yes,Turn the module round if it reads G V S
+1,J19,DS18B20 cable,JST-XH 3-pin socket + cable (in stock),JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,yes,
+1,J20,IR TX socket,"1x3 female header, cut from your strips",PinSocket_1x03_P2.54mm_Vertical,yes,
+1,J21,IR TX cable,JST-XH 3-pin socket + cable (in stock),JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,yes,
+1,U2,TSOP38238,TSOP38238 (in stock),Vishay_MOLD-3Pin,yes,
+1,R5,220R,220R (in stock),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,yes,
+1,SW1,EC11 encoder,EC11 rotary encoder with switch (BUY),RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,yes,
+1,J22,KY-040 module,1x5 male header,PinHeader_1x05_P2.54mm_Vertical,yes,Alternative to SW1
+4,R6 R7 R8 R1,10k,10k (in stock),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,yes,
+1,SW2,USER,6x6 mm tactile button (BUY),SW_PUSH_6mm,yes,
+1,BZ1,5V active buzzer,5V active buzzer (in stock),Buzzer_12x9.5RM7.6,yes,
+1,Q1,BC547,BC547 (BUY),TO-92_Inline,yes,Flat face as drawn
+1,R9,1k,1k (in stock),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,yes,
+1,D2,orange,5 mm orange LED (in stock),LED_D5.0mm,yes,
+1,D3,red,5 mm red LED (in stock),LED_D5.0mm,yes,
+1,D4,white,5 mm white LED (in stock),LED_D5.0mm,yes,
+1,J4,4-channel relay module,1x6 male header,PinHeader_1x06_P2.54mm_Vertical,yes,
+1,J5,To mains board,JST-XH 4-pin socket + cable (in stock),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,yes,
+1,J6,433 MHz TX,1x3 male header,PinHeader_1x03_P2.54mm_Vertical,optional,
+1,J7,433 MHz RX,1x3 male header,PinHeader_1x03_P2.54mm_Vertical,optional,
+1,J8,Spare TX RX 38 47 3V3 GND,1x6 male header,PinHeader_1x06_P2.54mm_Vertical,yes,

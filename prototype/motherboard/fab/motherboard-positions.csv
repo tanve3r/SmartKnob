@@ -1,0 +1,49 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"BZ1","5V active buzzer","Buzzer_12x9.5RM7.6",58.000000,-138.000000,0.000000,top
+"C1","10uF","CP_Radial_D6.3mm_P2.50mm",70.000000,-64.000000,0.000000,top
+"C2","100nF","C_Disc_D5.0mm_W2.5mm_P5.00mm",68.000000,-72.000000,0.000000,top
+"C3","100nF","C_Disc_D5.0mm_W2.5mm_P5.00mm",160.000000,-148.000000,0.000000,top
+"D1","green","LED_D5.0mm",82.000000,-152.000000,0.000000,top
+"D2","orange","LED_D5.0mm",90.000000,-152.000000,0.000000,top
+"D3","red","LED_D5.0mm",98.000000,-152.000000,0.000000,top
+"D4","white","LED_D5.0mm",107.000000,-152.000000,0.000000,top
+"D5","green","LED_D5.0mm",115.000000,-152.000000,0.000000,top
+"J1","DevKitC-1 left (J1)","PinSocket_1x22_P2.54mm_Vertical",80.480000,-67.780000,0.000000,top
+"J3","DevKitC-1 right (J3)","PinSocket_1x22_P2.54mm_Vertical",103.340000,-67.780000,0.000000,top
+"J4","4-channel relay module","PinHeader_1x06_P2.54mm_Vertical",55.000000,-62.000000,0.000000,top
+"J5","To mains board","JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",57.000000,-84.000000,0.000000,top
+"J6","433 MHz TX","PinHeader_1x03_P2.54mm_Vertical",56.000000,-100.000000,0.000000,top
+"J7","433 MHz RX","PinHeader_1x03_P2.54mm_Vertical",64.000000,-100.000000,0.000000,top
+"J8","Spare TX RX 38 47 3V3 GND","PinHeader_1x06_P2.54mm_Vertical",72.000000,-94.000000,0.000000,top
+"J10","OLED socket A","PinSocket_1x04_P2.54mm_Vertical",120.000000,-59.000000,90.000000,top
+"J11","OLED socket B","PinSocket_1x04_P2.54mm_Vertical",150.000000,-59.000000,90.000000,top
+"J12","BME280 socket","PinSocket_1x04_P2.54mm_Vertical",175.000000,-59.000000,90.000000,top
+"J13","BME280 cable","JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",192.000000,-70.000000,0.000000,top
+"J14","DS3231 socket","PinSocket_1x06_P2.54mm_Vertical",118.000000,-92.000000,90.000000,top
+"J15","DS3231 cable","JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",142.000000,-94.000000,0.000000,top
+"J16","SCD41 socket","PinSocket_1x04_P2.54mm_Vertical",160.000000,-92.000000,90.000000,top
+"J17","SCD41 cable","JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",158.000000,-120.000000,0.000000,top
+"J18","DS18B20 socket","PinSocket_1x03_P2.54mm_Vertical",186.000000,-92.000000,90.000000,top
+"J19","DS18B20 cable","JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",186.000000,-120.000000,0.000000,top
+"J20","IR TX socket","PinSocket_1x03_P2.54mm_Vertical",144.000000,-130.000000,90.000000,top
+"J21","IR TX cable","JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",144.000000,-152.000000,0.000000,top
+"J22","KY-040 module","PinHeader_1x05_P2.54mm_Vertical",176.000000,-151.000000,90.000000,top
+"JP1","HLK 3V3 link","PinHeader_1x02_P2.54mm_Vertical",71.000000,-80.000000,0.000000,top
+"Q1","BC547","TO-92_Inline",72.000000,-138.000000,0.000000,top
+"R1","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",56.000000,-92.000000,0.000000,top
+"R2","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",56.000000,-112.000000,0.000000,top
+"R3","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",56.000000,-118.000000,0.000000,top
+"R4","4.7k","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",184.000000,-114.000000,0.000000,top
+"R5","220R","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",158.000000,-142.000000,0.000000,top
+"R6","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",194.000000,-130.000000,0.000000,top
+"R7","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",194.000000,-136.000000,0.000000,top
+"R8","10k","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",194.000000,-142.000000,0.000000,top
+"R9","1k","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",66.000000,-147.000000,0.000000,top
+"R10","330R","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",83.270000,-144.000000,90.000000,top
+"R11","330R","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",91.270000,-144.000000,90.000000,top
+"R12","330R","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",99.270000,-144.000000,90.000000,top
+"R13","330R","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",108.270000,-144.000000,90.000000,top
+"R14","330R","R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",116.270000,-144.000000,90.000000,top
+"SW1","EC11 encoder","RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",174.000000,-134.000000,0.000000,top
+"SW2","USER","SW_PUSH_6mm",191.500000,-148.000000,0.000000,top
+"U2","TSOP38238","Vishay_MOLD-3Pin",160.000000,-132.000000,0.000000,top

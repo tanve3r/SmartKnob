@@ -1,0 +1,19 @@
+Qty,References,Value,Manufacturer part / description,Footprint,Fit,Note
+1,J1,MAINS L - N,KF301 3-pin 5.08 mm (in stock),"TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",yes,
+1,F1,"2A fuse, PBF-4 holder",PBF-4 holder + 5x20 fuse (in stock),Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open,yes,Two hole positions for pad 2: 20 or 22.5 mm pitch
+1,RV1,14D471K,14D471K (in stock),RV_Disc_D15.5mm_W5mm_P7.5mm,yes,
+2,C1 C2,100nF X2,0.1uF 275V X2 (in stock),C_Rect_L18.0mm_W7.0mm_P15.00mm_FKS3_FKP3,yes,
+1,PS1,HLK-5M03,Hi-Link HLK-5M03 (in stock),Converter_ACDC_Hi-Link_HLK-5Mxx,yes,
+1,C3,470uF 10V,470uF 10V (in stock),CP_Radial_D8.0mm_P3.50mm,yes,
+1,C4,100nF,100nF disc (in stock),C_Disc_D5.0mm_W2.5mm_P5.00mm,yes,
+2,R1 R2,33k 1W,33k 1W (in stock),R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,yes,
+1,U2,H11AA1,H11AA1 (in stock),DIP-6_W10.16mm,yes,Bend the legs out to 10.16 mm
+1,R3,220R 0.5W,220R 0.5W (in stock),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,yes,
+1,R4,10k,10k (in stock),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,yes,
+1,U1,MOC3023,MOC3023 (in stock),DIP-6_W10.16mm,yes,Bend the legs out to 10.16 mm
+2,R5 R6,180R 1W,180R 1W (in stock),R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,yes,
+1,R7,1k,1k (in stock),R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,yes,
+1,Q1,BTA16-600BW,BTA16-600BW (in stock),TO-220-3_Vertical,yes,Bend the outer legs out to 5.08 mm pitch
+1,R8,39R 1W,39R 1W (in stock),R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal,yes,
+1,J2,FAN - N,KF301 3-pin 5.08 mm (in stock),"TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",yes,
+1,J3,To motherboard,JST-XH 4-pin socket + cable (in stock),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,yes,

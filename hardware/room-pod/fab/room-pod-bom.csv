@@ -1,0 +1,28 @@
+Qty,References,Value,Manufacturer part / description,Footprint,Fit,Note
+1,U1,ESP32-C3-WROOM-02,ESP32-C3-WROOM-02-N4,ESP32-C3-WROOM-02,yes,
+3,C3 C6 C8,100nF,100nF 50V X7R 0805,C_0805_2012Metric,yes,
+4,C5 C1 C2 C7,10uF,10uF 16V X5R 0805,C_0805_2012Metric,yes,
+4,R3 R13 R14 R7,10k,10k 1% 0805,R_0805_2012Metric,yes,
+1,C4,1uF,1uF 25V X7R 0805,C_0805_2012Metric,yes,
+1,SW1,RESET,Omron B3U-1000P,SW_SPST_B3U-1000P,yes,
+1,SW2,BOOT / PAIR,Omron B3U-1000P,SW_SPST_B3U-1000P,yes,
+1,J1,USB-C 5V,HRO TYPE-C-31-M-12,USB_C_Receptacle_HRO_TYPE-C-31-M-12,yes,
+2,R1 R2,5.1k,5.1k 1% 0805,R_0805_2012Metric,yes,
+1,U4,USBLC6-2SC6,STMicroelectronics USBLC6-2SC6,SOT-23-6,yes,
+1,U2,AP2112K-3.3,Diodes AP2112K-3.3TRG1,SOT-23-5,yes,
+1,U3,SCD41,Sensirion SCD41-D-R2,Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm,yes,True CO2 sensor; do not cover or wash
+1,U5,SHT40,Sensirion SHT40-AD1B-R2,Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad,yes,
+2,R4 R5,4.7k,4.7k 1% 0805,R_0805_2012Metric,yes,
+1,D1,TSAL6200,Vishay TSAL6200,LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm_IRGrey,yes,"Points up, towards the ceiling fan"
+1,D2,TSAL6200,Vishay TSAL6200,LED_D5.0mm_IRGrey,yes,Points into the room
+2,R8 R9,47R,47R 1% 1206 0.25W,R_1206_3216Metric,yes,
+1,Q1,AO3400A,AOS AO3400A,SOT-23,yes,
+2,R6 R10,100R,100R 1% 0805,R_0805_2012Metric,yes,
+1,C10,100uF 16V,100uF 16V low-ESR electrolytic,CP_Radial_D6.3mm_P2.50mm,yes,
+1,U6,TSOP38238,Vishay TSOP38238,Vishay_MOLD-3Pin,yes,Used to learn remotes
+1,C9,4.7uF,4.7uF 16V X5R 0805,C_0805_2012Metric,yes,
+1,J2,433MHz TX,1x3 2.54 mm header,PinHeader_1x03_P2.54mm_Vertical,optional,Optional FS1000A-type module
+1,J3,433MHz RX,1x3 2.54 mm header,PinHeader_1x03_P2.54mm_Vertical,optional,Optional RXB6-type module
+1,D3,GREEN,0805 green LED,LED_0805_2012Metric,yes,
+1,D4,RED,0805 red LED,LED_0805_2012Metric,yes,
+2,R11 R12,1k,1k 1% 0805,R_0805_2012Metric,yes,

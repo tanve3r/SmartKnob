@@ -1,0 +1,9 @@
+(version 1)
+# Reinforced insulation between 230 VAC and the low-voltage side
+(rule "mains to low voltage"
+  (condition "A.hasNetclass('Mains') && !B.hasNetclass('Mains')")
+  (constraint clearance (min 6.4mm))
+  (constraint creepage (min 6.4mm)))
+(rule "between mains nets"
+  (condition "A.hasNetclass('Mains') && B.hasNetclass('Mains') && A.NetName != B.NetName && !(A.NetName == 'GATE' && B.NetName == 'unconnected-(U1-NC-Pad5)') && !(A.NetName == 'unconnected-(U1-NC-Pad5)' && B.NetName == 'GATE') && !(A.NetName == 'MOC_OUT' && B.NetName == 'unconnected-(U1-NC-Pad5)') && !(A.NetName == 'unconnected-(U1-NC-Pad5)' && B.NetName == 'MOC_OUT') && !(A.NetName == 'L_IN' && B.NetName == 'unconnected-(J1-Pin_2-Pad2)') && !(A.NetName == 'unconnected-(J1-Pin_2-Pad2)' && B.NetName == 'L_IN') && !(A.NetName == 'ZC_A' && B.NetName == 'ZC_K') && !(A.NetName == 'ZC_K' && B.NetName == 'ZC_A') && !(A.NetName == 'ZC_A' && B.NetName == 'unconnected-(U2-NC-Pad3)') && !(A.NetName == 'unconnected-(U2-NC-Pad3)' && B.NetName == 'ZC_A') && !(A.NetName == 'ZC_K' && B.NetName == 'unconnected-(U2-NC-Pad3)') && !(A.NetName == 'unconnected-(U2-NC-Pad3)' && B.NetName == 'ZC_K') && !(A.NetName == 'FAN' && B.NetName == 'unconnected-(J2-Pin_2-Pad2)') && !(A.NetName == 'unconnected-(J2-Pin_2-Pad2)' && B.NetName == 'FAN') && !(A.NetName == 'N' && B.NetName == 'unconnected-(J2-Pin_2-Pad2)') && !(A.NetName == 'unconnected-(J2-Pin_2-Pad2)' && B.NetName == 'N') && !(A.NetName == 'N' && B.NetName == 'unconnected-(J1-Pin_2-Pad2)') && !(A.NetName == 'unconnected-(J1-Pin_2-Pad2)' && B.NetName == 'N')")
+  (constraint clearance (min 2.5mm)))
