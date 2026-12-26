@@ -196,6 +196,9 @@ Leave it running for a few hours. Note any reset, freeze or odd reading.
 Do not connect mains or capacitors to this module. Capacitor speed control is tested later on the final fan-driver board.
 
 ### 6.2 Mains board (230 V: get a qualified person to check it)
+
+> **Reminder before you start:** open a chat, attach this file and say **"starting mains board testing"**. Go through the safety checks **before** connecting anything to 230 V.
+
 Build and check:
 - [ ] Solder; bend the optocoupler legs to 10.16 mm and the outer TRIAC legs to 5.08 mm.
 - [ ] Unpowered: no short between the L and N screws. Every mains screw to every J3 pin reads **open**.
