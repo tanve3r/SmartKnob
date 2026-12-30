@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (APP) SmartKnob Studio
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APP
+ *
+ *  \brief    SmartKnob Studio source file
+ */
+
 // Request/reply protocol over a transport (Bluetooth or the demo simulator). See ../README.md.
 
 export const SERVICE = '5b4b0000-7a1e-4c3b-9e8a-1f2d3c4b5a69';

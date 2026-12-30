@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (INP) Input Driver
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  DEVICE_DRIVERS
+ *
+ *  \brief    Public definitions and declarations for the Input Driver module
+ */
+
 #pragma once
 #include "driver/gpio.h"
 

@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (MEC) Mechanical Tools
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Mechanical Tools script
+#*******************************************************************************
+
 """Generate the printable enclosures (binary STL).  pip install manifold3d
 
 Coordinates follow the PCB layout in hardware/tools/design.py (mm, origin at the board's

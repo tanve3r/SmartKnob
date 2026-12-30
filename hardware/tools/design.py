@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (HWT) Hardware Tools
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Hardware Tools script
+#*******************************************************************************
+
 """Single source of truth for both PCBs: parts, nets, placement and BOM data.
 
 Placement is in mm from the board's top-left corner; rotation is KiCad degrees.

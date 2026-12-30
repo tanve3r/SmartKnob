@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (CMD) Command Service
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APPLICATION
+ *
+ *  \brief    Public definitions and declarations for the Command Service module
+ */
+
 #pragma once
 // Bluetooth commands from the SmartKnob Studio app. Protocol: app/README.md.
 

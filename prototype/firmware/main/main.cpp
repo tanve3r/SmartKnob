@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (MAIN) Main Application
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  MAIN
+ *
+ *  \brief    Main Application source file
+ */
+
 #include "menu_service.h"
 #include "nvs_flash.h"
 #include "settings_store.h"

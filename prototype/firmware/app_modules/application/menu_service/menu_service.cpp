@@ -1,11 +1,29 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (MNU) Menu Service
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APPLICATION
+ *
+ *  \brief    Menu Service source file
+ */
+
 #include "menu_service.h"
 
 #include <stdio.h>
 
 #include "ble_service.h"
+#include "board_config.h"
 #include "clock_service.h"
 #include "command_service.h"
 #include "diagnostics_service.h"
+#include "ds3231_driver.h"
 #include "fan_controller_service.h"
 #include "fan_output.h"
 #include "freertos/FreeRTOS.h"
@@ -35,13 +53,13 @@ static bool ownsFan(void (*run)(const Input &)) {
 }
 
 void menuServiceRun() {
-  i2cBusInit();
+  i2cBusInit(board::Sda, board::Scl);
   indicatorDriverInit();
   userInputInit();  // installs the GPIO interrupt service used by the TRIAC driver
   fanOutputInit();
   screenInit();
   roomSensorsInit();
-  clockInit();
+  clockInit({ds3231DriverGet, ds3231DriverSet});
   controllerInit();
   commandServiceInit();
   printf("SmartKnob POC: n/p = move, e = select, b = back\n");

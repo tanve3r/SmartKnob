@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (DIA) Diagnostics Service
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APPLICATION
+ *
+ *  \brief    Diagnostics Service source file
+ */
+
 #include "diagnostics_service.h"
 
 #include <stdio.h>

@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (APP) SmartKnob Studio
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APP
+ *
+ *  \brief    SmartKnob Studio source file
+ */
+
 // Web Bluetooth transport (Edge or Chrome on the laptop).
 import { SERVICE, CHARACTERISTICS } from './link.js';
 

@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (TST) Logic Tests
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  TEST
+ *
+ *  \brief    Logic Tests source file
+ */
+
 // Logic tests that run on a PC:  python tools/build_firmware.py --test
 #include <stdio.h>
 #include <stdlib.h>
@@ -146,6 +162,108 @@ static void test_schedule_windows_and_midnight() {
   TEST_ASSERT_EQUAL(-1, activeRule(rules, 3, 4, 17 * 60));
 }
 
+// A pod that stores what it is given, over a radio that loses and repeats messages.
+struct FakeSink : OtaSink {
+  uint8_t data[5000];
+  uint32_t length = 0;
+  int begins = 0;
+  bool finished = false;
+  const char *begin(uint32_t size) override {
+    begins++;
+    length = 0;
+    return size <= sizeof(data) ? nullptr : "too big";
+  }
+  const char *write(const uint8_t *bytes, size_t n) override {
+    memcpy(data + length, bytes, n);
+    length += n;
+    return nullptr;
+  }
+  const char *end() override {
+    finished = true;
+    return nullptr;
+  }
+  void abort() override {}
+};
+
+static uint32_t runUpdate(OtaSender &sender, OtaReceiver &receiver, const uint8_t *image, int lossPercent) {
+  OtaDataMsg chunk;
+  OtaStatusMsg reply;
+  uint32_t now = 1000;
+  for (; sender.active() && now < 4000000; now += 10) {
+    const OtaSender::Step step = sender.next(now);
+    if (!step.send || rand() % 100 < lossPercent) continue;
+    const OtaBeginMsg begin{sender.size()};
+    chunk.offset = step.offset;
+    if (step.type == Msg::OtaData) memcpy(chunk.data, image + step.offset, step.length);
+    const uint8_t *payload = step.type == Msg::OtaBegin ? reinterpret_cast<const uint8_t *>(&begin)
+                                                        : reinterpret_cast<const uint8_t *>(&chunk);
+    const size_t len = step.type == Msg::OtaBegin ? sizeof(begin)
+                       : step.type == Msg::OtaData ? sizeof(chunk.offset) + step.length
+                                                   : 0;
+    const int copies = rand() % 10 == 0 ? 2 : 1;
+    for (int i = 0; i < copies; i++) {
+      if (receiver.handle(step.type, payload, len, reply) && rand() % 100 >= lossPercent) sender.status(reply, now);
+    }
+  }
+  return now;
+}
+
+static void test_pod_update_survives_a_lossy_link() {
+  static uint8_t image[4321];
+  srand(2);
+  for (size_t i = 0; i < sizeof(image); i++) image[i] = static_cast<uint8_t>(rand());
+  static FakeSink sink;
+  OtaReceiver receiver(sink);
+  OtaSender sender;
+  sender.begin(sizeof(image), 1000);
+  runUpdate(sender, receiver, image, 25);
+  TEST_ASSERT_TRUE(sender.done());
+  TEST_ASSERT_TRUE(sink.finished);
+  TEST_ASSERT_EQUAL(sizeof(image), sink.length);
+  TEST_ASSERT_TRUE(memcmp(sink.data, image, sizeof(image)) == 0);
+}
+
+static void test_pod_update_reports_failures() {
+  static uint8_t image[6000];
+  static FakeSink sink;
+  OtaReceiver receiver(sink);
+  OtaSender sender;
+  sender.begin(sizeof(image), 1000);
+  runUpdate(sender, receiver, image, 0);
+  TEST_ASSERT_FALSE(sender.done());
+  TEST_ASSERT_TRUE(strcmp(sender.error(), "too big") == 0);
+
+  sender.begin(100, 1000);
+  const uint32_t ended = runUpdate(sender, receiver, image, 100);
+  TEST_ASSERT_FALSE(sender.done());
+  TEST_ASSERT_FALSE(sender.active());
+  TEST_ASSERT_TRUE(ended >= 1000 + OtaSender::GiveUpMs);
+}
+
+static void test_remote_changes_are_held_until_delivered() {
+  const uint16_t mask = (1 << KeyOn) | (1 << KeySpeed3) | (1 << KeySpeed4);
+  RemoteSender remote;
+  remote.reset(0, 1);
+  remote.request(3, 1000);
+  // Just after a restart the pod has not reported yet: nothing is sent, nothing is forgotten.
+  TEST_ASSERT_EQUAL(-1, remote.next(false, 0, 5000));
+  TEST_ASSERT_TRUE(remote.waiting(false));
+  TEST_ASSERT_EQUAL(KeyOn, remote.next(true, mask, 6000));
+  remote.sent(false);
+  TEST_ASSERT_TRUE(remote.waiting(true));
+  TEST_ASSERT_EQUAL(-1, remote.next(true, mask, 6100));      // keys are spaced out
+  TEST_ASSERT_EQUAL(KeyOn, remote.next(true, mask, 6500));  // the same key again
+  remote.sent(true);
+  remote.request(4, 6600);  // a turn while keys are still going out follows them
+  TEST_ASSERT_EQUAL(KeySpeed3, remote.next(true, mask, 7000));
+  remote.sent(true);
+  TEST_ASSERT_EQUAL(KeySpeed4, remote.next(true, mask, 7500));
+  remote.sent(true);
+  TEST_ASSERT_FALSE(remote.waiting(true));
+  TEST_ASSERT_EQUAL(-1, remote.next(true, mask, 9000));
+  TEST_ASSERT_EQUAL(4, remote.lastSpeed());
+}
+
 int main() {
   test_relays_always_break_before_make();
   test_low_speed_from_stop_is_kick_started();
@@ -154,6 +272,9 @@ int main() {
   test_remote_planning();
   test_frames_reject_tampering_replay_and_wrong_key();
   test_schedule_windows_and_midnight();
+  test_pod_update_survives_a_lossy_link();
+  test_pod_update_reports_failures();
+  test_remote_changes_are_held_until_delivered();
   printf(failures ? "%d check(s) FAILED\n" : "all logic tests passed\n", failures);
   return failures ? 1 : 0;
 }

@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (CFG) Board Config
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  CONFIG
+ *
+ *  \brief    Public definitions and declarations for the Board Config module
+ */
+
 #pragma once
 // Pin map of the prototype motherboard (prototype/design.py).
 #include "driver/gpio.h"

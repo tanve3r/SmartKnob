@@ -6,8 +6,8 @@ Work through the phases in order and tick the boxes. **Do not go on while a step
 |---|---|---|---|
 | Prototype firmware | ESP32-S3-DevKitC-1 | [prototype/firmware](firmware) | ESP-IDF 6.0 |
 | Prototype updates and settings | same board, over the air | [app](../app/README.md) | SmartKnob Studio |
-| Later: knob firmware | M5Stack Dial | [firmware/knob](../firmware/knob) | Arduino |
-| Later: room-pod firmware | Room pod | [firmware/pod](../firmware/pod) | Arduino |
+| Later: knob firmware | M5Stack Dial | [firmware/dial](../firmware/dial) | ESP-IDF 6.0 |
+| Later: room-pod firmware | Room pod | [firmware/room_pod](../firmware/room_pod) | ESP-IDF 6.0 |
 
 ---
 
@@ -24,7 +24,7 @@ Do this first. You only need the DevKitC and a USB cable, and it catches wiring 
 3. In PowerShell:
    ```
    . "C:\Espressif\tools\Microsoft.v6.0.PowerShell_profile.ps1"
-   cd C:\TanUsage\Personal\smart_home_motherboard\NewSmartknob\prototype\firmware
+   cd C:\TanUsage\Personal\smart_home_motherboard\NewSmartknob\repository\SmartKnob\prototype\firmware
    idf.py build
    idf.py -p COM5 flash monitor
    ```
@@ -231,10 +231,10 @@ Power up, board closed:
 ## Phase 8: move to the final product
 
 **For a BLDC fan:**
-1. Buy the M5Stack Dial and flash [knob.ino](../firmware/knob/knob.ino) ([SETUP.md](../docs/SETUP.md)). Power it from USB.
-2. Order the [room pod](../docs/ORDERING.md) (assembled, because of the SCD41), flash [pod.ino](../firmware/pod/pod.ino), pair and learn the remote.
+1. Buy the M5Stack Dial and flash the [knob firmware](../firmware/dial) ([SETUP.md](../docs/SETUP.md)). Power it from USB.
+2. Order the [room pod](../docs/ORDERING.md) (assembled, because of the SCD41), flash the [pod firmware](../firmware/room_pod), pair it and learn the remote.
 3. No fan-driver board is needed (a power-only build is optional: [Install and safety](../docs/INSTALL_AND_SAFETY.md)).
 
 **For an ordinary fan:** do the above, then have the fan driver reviewed by an electrician, [measure your switch box](../docs/INSTALL_AND_SAFETY.md#will-it-fit), and order it.
 
-The final knob firmware is Arduino-based. Porting it to ESP-IDF, like the prototype, is a sensible next software task once the hardware is proven.
+The final firmware is ESP-IDF, like the prototype, and works with the same SmartKnob Studio app.

@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (HWT) Hardware Tools
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Hardware Tools script
+#*******************************************************************************
+
 """Build, route and save both PCBs. Run with KiCad's Python after gen_schematic.py."""
 import gc
 import json

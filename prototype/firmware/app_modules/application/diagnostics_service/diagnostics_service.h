@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (DIA) Diagnostics Service
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APPLICATION
+ *
+ *  \brief    Public definitions and declarations for the Diagnostics Service module
+ */
+
 #pragma once
 #include "user_input.h"
 

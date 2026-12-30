@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (FCS) Fan Controller Service
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APPLICATION
+ *
+ *  \brief    Public definitions and declarations for the Fan Controller Service module
+ */
+
 #pragma once
 // The product behaviour: manual, automatic (temperature) or scheduled speed, plus CO2 alarms.
 // Runs all the time, whichever screen is open.

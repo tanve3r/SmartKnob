@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (FOA) Fan Output
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  DEVICE_ABSTRACTION
+ *
+ *  \brief    Public definitions and declarations for the Fan Output module
+ */
+
 #pragma once
 // One "fan speed 0..4" interface for both kinds of fan.
 #include <stdint.h>

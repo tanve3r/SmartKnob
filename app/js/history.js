@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (APP) SmartKnob Studio
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APP
+ *
+ *  \brief    SmartKnob Studio source file
+ */
+
 // Readings kept on this laptop for the chart and CSV export.
 
 const KEY = 'smartknob.history';

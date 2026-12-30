@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (RSN) Room Sensors
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  DEVICE_ABSTRACTION
+ *
+ *  \brief    Public definitions and declarations for the Room Sensors module
+ */
+
 #pragma once
 #include <math.h>
 #include <stdint.h>

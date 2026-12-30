@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (IND) Indicator Driver
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  DEVICE_DRIVERS
+ *
+ *  \brief    Indicator Driver source file
+ */
+
 #include "indicator_driver.h"
 
 #include <initializer_list>

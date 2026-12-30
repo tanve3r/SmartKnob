@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (PRF) Prototype Firmware
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Flash partition table
+#*******************************************************************************
+#
 # Two app slots so an update over the air can never leave the board without firmware.
 # Name,   Type, SubType, Offset,   Size
 nvs,      data, nvs,     0x9000,   0x6000

@@ -6,7 +6,7 @@ Prove every part works on a large board before ordering the small final PCBs.
 
 > **Untested hardware.** The boards pass KiCad's checks and the firmware builds, but nothing has been manufactured or powered.
 
-![Block diagram](../docs/images/block-prototype.png)
+![Block diagram](../docs/images/prototype/block-diagram.png)
 
 ## Which boards do you need?
 
@@ -22,7 +22,7 @@ Prove every part works on a large board before ordering the small final PCBs.
 | Gerbers | [motherboard-gerbers.zip](motherboard/fab/motherboard-gerbers.zip) | [mains-test-gerbers.zip](mains-test/fab/mains-test-gerbers.zip) |
 | Schematic | [PDF](motherboard/motherboard-schematic.pdf) | [PDF](mains-test/mains-test-schematic.pdf) |
 | Parts list | [CSV](motherboard/fab/motherboard-bom.csv) | [CSV](mains-test/fab/mains-test-bom.csv) |
-| Top / bottom | [top](../docs/images/prototype-motherboard-top.png) · [bottom](../docs/images/prototype-motherboard-bottom.png) | [top](../docs/images/prototype-mains-board-top.png) · [bottom](../docs/images/prototype-mains-board-bottom.png) |
+| Top / bottom | [top](../docs/images/prototype/motherboard-top.png) · [bottom](../docs/images/prototype/motherboard-bottom.png) | [top](../docs/images/prototype/mains-board-top.png) · [bottom](../docs/images/prototype/mains-board-bottom.png) |
 
 Order settings: 2 layers, 1.6 mm FR-4, 1 oz copper, HASL. All parts are through-hole. What you own and what to buy is in [INVENTORY.md](INVENTORY.md).
 
@@ -58,7 +58,7 @@ Use the DevKitC-1's **UART** USB port. On your machine the ESP-IDF environment i
 
 After that first USB flash, [SmartKnob Studio](../app/README.md), the laptop app, connects over Bluetooth, sets up Wi-Fi, edits schedules and updates the firmware over the air.
 
-![Firmware layers](../docs/images/block-firmware.png)
+![Firmware layers](../docs/images/prototype/firmware-layers.png)
 
 | Folder (under `app_modules`) | What lives there |
 |---|---|
@@ -87,7 +87,7 @@ The speed, auto-mode, schedule and CO2 rules come from the same tested `knobcore
 
 The knob keeps running the chosen mode (manual, auto or schedule) on every screen. The fan, TRIAC and LED tests take over while open; leaving the fan or TRIAC test resets the output before the knob takes control again.
 
-This tests the hardware and control rules. The final product's knob screen, MQTT, Home Assistant and Atomberg Wi-Fi control run on the M5Stack Dial firmware in [../firmware](../firmware), which is still Arduino-based. SmartKnob Studio works with this prototype firmware only.
+This tests the hardware and control rules. The final product runs its own ESP-IDF firmware: [firmware/dial](../firmware/dial) for the M5Stack Dial and [firmware/room_pod](../firmware/room_pod) for the room pod ([setup](../docs/SETUP.md)). SmartKnob Studio works with both. Code the two projects share is in [firmware/components](../firmware/components).
 
 ## Mains board safety
 

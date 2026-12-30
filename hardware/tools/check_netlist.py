@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (HWT) Hardware Tools
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Hardware Tools script
+#*******************************************************************************
+
 """Check that the KiCad netlists match design.py exactly (run after gen_schematic.py)."""
 import os
 import subprocess

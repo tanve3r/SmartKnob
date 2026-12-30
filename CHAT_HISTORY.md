@@ -312,13 +312,13 @@ Last checks: logic tests, documentation links, cleanup, and refreshing your save
 **Images**
 | | Top | Bottom |
 |---|---|---|
-| Prototype motherboard | [view](docs/images/prototype-motherboard-top.png) | [view](docs/images/prototype-motherboard-bottom.png) |
-| Prototype mains board | [view](docs/images/prototype-mains-board-top.png) | [view](docs/images/prototype-mains-board-bottom.png) |
-| Final fan driver | [view](docs/images/final-fan-driver-top.png) | [view](docs/images/final-fan-driver-bottom.png) |
-| Final room pod | [view](docs/images/final-room-pod-top.png) | [view](docs/images/final-room-pod-bottom.png) |
+| Prototype motherboard | [view](docs/images/prototype/motherboard-top.png) | [view](docs/images/prototype/motherboard-bottom.png) |
+| Prototype mains board | [view](docs/images/prototype/mains-board-top.png) | [view](docs/images/prototype/mains-board-bottom.png) |
+| Final fan driver | [view](docs/images/final/fan-driver-top.png) | [view](docs/images/final/fan-driver-bottom.png) |
+| Final room pod | [view](docs/images/final/room-pod-top.png) | [view](docs/images/final/room-pod-bottom.png) |
 
-- **Block diagrams:** [final product](docs/images/block-final-product.png), [prototype](docs/images/block-prototype.png), [firmware layers](docs/images/block-firmware.png).
-- **With casing:** the picture above is a concept, not to scale. The [case render](docs/images/enclosures.png) shows the actual printable parts.
+- **Block diagrams:** [final product](docs/images/final/block-diagram.png), [prototype](docs/images/prototype/block-diagram.png), [firmware layers](docs/images/prototype/firmware-layers.png).
+- **With casing:** the picture above is a concept, not to scale. The [case render](docs/images/final/enclosures.png) shows the actual printable parts.
 
 **Before ordering the motherboard:** print the [1:1 fit sheet](prototype/motherboard/motherboard-fit-check-1to1.pdf) at 100% and lay your modules on it. Pin order varies between sellers, and a module in the wrong socket can be damaged.
 
@@ -400,7 +400,7 @@ All tests pass and a from-scratch firmware build is warning-free. Last steps: st
 
 I built **SmartKnob Studio**, a laptop app for your prototype board. It runs in Edge: double-click [Start SmartKnob Studio.cmd](<app/Start SmartKnob Studio.cmd>). Without a board, click **Try the demo**.
 
-![Dashboard](docs/images/app-dashboard.png)
+![Dashboard](docs/images/app/dashboard.png)
 
 **What it does**
 - **Dashboard:** fan speed, temperature, humidity, CO2 with an "open the windows" warning, history chart and CSV export.

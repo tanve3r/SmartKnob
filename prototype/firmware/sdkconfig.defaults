@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (PRF) Prototype Firmware
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Build configuration for Prototype Firmware
+#*******************************************************************************
+
 CONFIG_IDF_TARGET="esp32s3"
 CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
 CONFIG_PARTITION_TABLE_CUSTOM=y

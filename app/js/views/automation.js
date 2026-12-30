@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (APP) SmartKnob Studio
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APP
+ *
+ *  \brief    SmartKnob Studio source file
+ */
+
 import { h, busy, toast, toggle, svg } from '../ui.js';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -116,7 +132,8 @@ function ruleCard(r, index, app, changed) {
       h('option', { value, selected: Number(value) === r.action }, label)));
   const detail = r.action === 1
     ? h('select', { 'aria-label': 'Speed', onchange: (e) => update({ speed: Number(e.target.value) }) },
-      [1, 2, 3, 4].map((v) => h('option', { value: String(v), selected: v === r.speed }, `Speed ${v}`)))
+      [...Array(Math.max(app.status?.max || 4, r.speed)).keys()].map((i) => i + 1)
+        .map((v) => h('option', { value: String(v), selected: v === r.speed }, `Speed ${v}`)))
     : r.action === 2
       ? h('span', { class: 'temp-input' }, h('input', { type: 'number', min: '18', max: '35', step: '0.5', value: String(r.target),
         'aria-label': 'Temperature', onchange: (e) => update({ target: Math.min(35, Math.max(18, Number(e.target.value) || 27)) }) }), '°C')

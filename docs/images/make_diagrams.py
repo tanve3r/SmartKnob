@@ -1,4 +1,13 @@
-"""Block diagrams as SVG and PNG, plus renders of the printable cases.
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (DGM) Diagram Tools
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Diagram Tools script
+#*******************************************************************************
+
+"""Block diagrams as SVG and PNG, plus renders of the printable cases, written into the
+`prototype` and `final` folders next to this script.
 
     pip install pymupdf matplotlib
     python docs/images/make_diagrams.py
@@ -79,7 +88,9 @@ def final_product():
                                                       "IR LEDs + receiver", "433 MHz (optional)"], "sense")
     d.box(760, 340, 270, 90, "Fan's IR / RF receiver", ["BLDC fans, e.g. Atomberg"], "out")
     d.box(330, 500, 200, 80, "Wi-Fi router", ["MQTT, Home Assistant"], "plain")
-    d.box(620, 500, 200, 80, "Phone", ["web page or Bluetooth"], "phone")
+    d.box(600, 500, 160, 80, "Phone", ["web page"], "phone")
+    d.box(800, 490, 230, 100, "Laptop app", ["SmartKnob Studio", "setup, schedules,", "updates knob + pod"],
+          "phone")
     d.arrow([(210, 150), (280, 150)], "L, N", colour="#c0392b")
     d.arrow([(280, 330), (210, 330)], "fan live", colour="#c0392b")
     d.arrow([(460, 200), (510, 200)], "12 V")
@@ -87,9 +98,10 @@ def final_product():
     d.arrow([(650, 195), (760, 195)], "ESP-NOW", dashed=True, both=True)
     d.arrow([(895, 280), (895, 340)], "IR", at=(915, 314), dashed=True)
     d.arrow([(560, 330), (560, 470), (430, 470), (430, 500)], "Wi-Fi", at=(495, 462), dashed=True, both=True)
-    d.arrow([(620, 330), (620, 440), (720, 440), (720, 500)], "Bluetooth", at=(670, 432), dashed=True, both=True)
-    d.arrow([(530, 540), (620, 540)], both=True, dashed=True)
-    d.save("block-final-product")
+    d.arrow([(620, 330), (620, 440), (915, 440), (915, 490)], "Bluetooth / Wi-Fi", at=(700, 432), dashed=True,
+            both=True)
+    d.arrow([(530, 540), (600, 540)], both=True, dashed=True)
+    d.save("final/block-diagram")
 
 
 def prototype():
@@ -119,24 +131,49 @@ def prototype():
     d.box(900, 110, 170, 80, "Laptop app", ["SmartKnob Studio", "setup + updates"], "phone")
     d.arrow([(600, 180), (600, 86), (875, 86), (875, 150), (900, 150)], "Bluetooth / Wi-Fi", at=(745, 80),
             dashed=True, both=True)
-    d.save("block-prototype")
+    d.save("prototype/block-diagram")
 
 
-def firmware_layers():
-    d = Diagram(1100, 560, "Prototype firmware layers (ESP-IDF)")
-    layers = [("application", "menu  smart_mode  diagnostics  fan_controller  command (app protocol)", "brain"),
-              ("device_abstraction", "screen   user_input   room_sensors   fan_output", "phone"),
-              ("device_drivers", "bme280  scd41  ds3231  ds18b20  oled  input  indicator  relay  triac  ir  i2c_bus",
-               "sense"),
-              ("infrastructure", "settings_store  ble_service  wifi_service  web_service  ota_service  clock_service",
-               "out"),
-              ("config + shared", "board_config      knobcore (logic tested on the PC)      third_party", "plain")]
+def modules_text(names):
+    return " · ".join(names.split())
+
+
+def prototype_firmware():
+    d = Diagram(1100, 650, "Prototype firmware layers (ESP-IDF)")
+    layers = [("application", "menu · smart_mode · diagnostics · fan_controller · command (app protocol)", "brain"),
+              ("device_abstraction", modules_text("screen user_input room_sensors fan_output"), "phone"),
+              ("device_drivers", modules_text("bme280 ds3231 ds18b20 oled input indicator relay triac ir"), "sense"),
+              ("infrastructure", "web_service", "out"),
+              ("shared with the final product",
+               modules_text("settings_store ble_service wifi_service ota_service clock_service i2c_bus scd41 knobcore"),
+               "plain"),
+              ("config + libraries", modules_text("board_config third_party"), "plain")]
     for i, (name, modules, kind) in enumerate(layers):
         y = 65 + i * 95
         d.box(80, y, 940, 70, name, [modules], kind)
     d.arrow([(50, 80), (50, 320)], colour="#374151")
     d.text(28, 200, "uses", 12, colour="#374151")
-    d.save("block-firmware")
+    d.save("prototype/firmware-layers")
+
+
+def final_firmware():
+    d = Diagram(1100, 610, "Final product firmware layers (ESP-IDF)")
+    d.text(400, 72, "Knob: firmware/dial (M5Stack Dial)", 14, bold=True)
+    d.text(905, 72, "Room pod: firmware/room_pod", 14, bold=True)
+    knob = [("application", "fan_controller · command (app, web, MQTT) · ui", "brain"),
+            ("device_abstraction", "screen (M5GFX) · user_input · fan_output · room_pod", "phone"),
+            ("device_drivers", modules_text("relay encoder buzzer rtc"), "sense"),
+            ("infrastructure", modules_text("web_service mqtt_service pod_store atomberg_client"), "out")]
+    for i, (name, modules, kind) in enumerate(knob):
+        d.box(80, 85 + i * 100, 640, 80, name, [modules], kind)
+    d.box(740, 85, 330, 80, "application", ["pod_service"], "brain")
+    d.box(740, 285, 330, 80, "device_drivers", ["remote (IR / 433 MHz) · sht40"], "sense")
+    d.box(80, 495, 990, 90, "shared: firmware/components and firmware/libraries",
+          [modules_text("ota_service settings_store radio_link ble_service wifi_service clock_service"),
+           "i2c_bus · scd41_driver · knobcore (logic tested on the PC)"], "plain")
+    d.arrow([(50, 100), (50, 440)], colour="#374151")
+    d.text(28, 270, "uses", 12, colour="#374151")
+    d.save("final/firmware-layers")
 
 
 def stl_triangles(path, dx=0.0, dy=0.0, dz=0.0):
@@ -208,12 +245,13 @@ def case_renders():
         axis.set_title(title)
         axis.set_axis_off()
     figure.tight_layout()
-    figure.savefig(os.path.join(HERE, "enclosures.png"))
+    figure.savefig(os.path.join(HERE, "final", "enclosures.png"))
 
 
 if __name__ == "__main__":
     final_product()
+    final_firmware()
     prototype()
-    firmware_layers()
+    prototype_firmware()
     case_renders()
     print("diagrams written to", HERE)

@@ -1,4 +1,21 @@
-// A simulated knob that speaks the same protocol, so the app can be tried without hardware.
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (APP) SmartKnob Studio
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APP
+ *
+ *  \brief    SmartKnob Studio source file
+ */
+
+// A simulated final knob (with room pod) that speaks the same protocol, so the app can be tried
+// without hardware.
 import { parseImage } from './firmware.js';
 
 const PIECE = 100; // small on purpose, so messages arrive in several pieces
@@ -26,11 +43,12 @@ export class DemoTransport {
     this.onStatus = this.onEvent = this.onDisconnect = () => {};
     this.state = {
       t: 29.2, h: 61, co2: 720, speed: 2, mode: 'manual', target: 27, kind: 'ordinary', learned: 0,
-      offOutside: true, override: false, rule: -1, snoozedUntil: 0,
+      offOutside: true, override: false, rule: -1, snoozedUntil: 0, remoteLevels: 5, atombergIp: '',
+      pod: { paired: true, pairing: false, online: true, version: '2.0.0', ota: { state: 'idle', sent: 0, size: 0, error: '' } },
       wifi: { state: 'none', ssid: '', ip: '', rssi: 0, error: '' },
       rules: [[1, 127, 22 * 60, 6 * 60, 2, 2, 260]],
     };
-    this.version = '1.1.0';
+    this.version = '2.0.0';
     this.booted = Date.now();
     this.ticks = 0;
     this.upload = null;
@@ -88,17 +106,24 @@ export class DemoTransport {
     const now = new Date();
     this.send((b) => this.onStatus(b), {
       t: Math.round(s.t * 10) / 10, h: s.h, co2: s.co2, air,
-      open: air === 'POOR' || air === 'VERY POOR', speed: s.speed, max: 4, mode: s.mode, target: s.target,
+      open: air === 'POOR' || air === 'VERY POOR', speed: s.speed, max: this.levels(), mode: s.mode, target: s.target,
       rule: s.mode === 'schedule' ? Math.max(-1, s.rule) : -1, override: s.override, offOutside: s.offOutside,
-      kind: s.kind, learned: s.learned, wifi: s.wifi,
+      kind: s.kind, learned: s.learned, remoteLevels: s.remoteLevels, atombergIp: s.atombergIp,
+      pod: structuredClone(s.pod), wifi: s.wifi,
       time: `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())} ${two(now.getHours())}:${two(now.getMinutes())}`,
       up: Math.round((Date.now() - this.booted) / 1000),
     });
   }
 
+  levels() {
+    const s = this.state;
+    if (s.kind === 'ordinary') return 4;
+    return s.kind === 'atomberg' ? 6 : s.remoteLevels;
+  }
+
   automate() {
     const s = this.state;
-    const auto = (target) => Math.max(0, Math.min(4, Math.ceil((s.t - target) / 0.75)));
+    const auto = (target) => Math.max(0, Math.min(this.levels(), Math.ceil((s.t - target) / 0.75)));
     if (s.mode === 'auto') s.speed = auto(s.target);
     if (s.mode !== 'schedule') return;
     const now = new Date();
@@ -131,15 +156,18 @@ export class DemoTransport {
     const s = this.state;
     switch (c.cmd) {
       case 'hello':
-        return { info: { project: 'smartknob_poc', version: this.version, built: 'demo', idf: 'v6.0', mac: 'DE:MO:00:00:00:01' } };
+        return { info: { project: 'smartknob_dial', version: this.version, built: 'demo', idf: 'v6.0', mac: 'DE:MO:00:00:00:01' } };
       case 'set':
         if (c.kind) Object.assign(s, { kind: c.kind, speed: 0 });
         if (c.mode) Object.assign(s, { mode: c.mode, rule: -2, override: false }); // -2: apply the schedule afresh
+        if (c.remoteLevels !== undefined) s.remoteLevels = Math.max(1, Math.min(6, c.remoteLevels));
+        if (c.atombergIp !== undefined) s.atombergIp = c.atombergIp;
         if (c.speed !== undefined) {
           if (s.mode === 'auto') s.mode = 'manual';
           if (s.mode === 'schedule') s.override = true;
-          s.speed = Math.max(0, Math.min(4, c.speed));
+          s.speed = c.speed;
         }
+        s.speed = Math.max(0, Math.min(this.levels(), s.speed));
         if (c.target !== undefined) s.target = Math.max(18, Math.min(35, c.target));
         if (c.offOutside !== undefined) Object.assign(s, { offOutside: c.offOutside, rule: -2 });
         break;
@@ -160,14 +188,20 @@ export class DemoTransport {
         s.wifi = { state: 'none', ssid: '', ip: '', rssi: 0, error: '' };
         break;
       case 'learn':
+        if (s.kind !== 'ir' && s.kind !== 'rf') throw new Error('choose a remote fan type first');
         await delay(2500);
         s.learned |= 1 << c.key;
         return { learned: s.learned };
       case 'sendKey':
         if (!(s.learned & (1 << c.key))) throw new Error('key not learned');
         break;
+      case 'pairPod':
+        s.pod.pairing = true;
+        setTimeout(() => Object.assign(s.pod, { pairing: false, paired: true, online: true }), 3000);
+        break;
       case 'otaBegin':
-        this.upload = { bytes: new Uint8Array(c.size), at: 0 };
+        this.upload = { bytes: new Uint8Array(c.size), at: 0, target: c.target };
+        if (c.target === 'pod') s.pod.ota = { state: 'idle', sent: 0, size: 0, error: '' };
         break;
       case 'otaEnd':
         this.install(this.upload);
@@ -202,9 +236,27 @@ export class DemoTransport {
     this.upload = null;
     if (!upload || upload.at !== upload.bytes.length) throw new Error('incomplete upload');
     const image = parseImage(upload.bytes.buffer);
-    if (image.project !== 'smartknob_poc') throw new Error('this file is for a different project');
+    if (upload.target === 'pod') {
+      if (image.project !== 'smartknob_pod') throw new Error('this is not room pod firmware');
+      this.relay(image);
+      return;
+    }
+    if (image.project !== 'smartknob_dial') throw new Error('this file is for a different project');
     this.version = image.version;
     this.restart();
+  }
+
+  // The knob passing an image on to the pod.
+  relay({ size, version }) {
+    const pod = this.state.pod;
+    let sent = 0;
+    const step = () => {
+      sent = Math.min(size, sent + Math.ceil(size / 6));
+      pod.ota = { state: sent < size ? 'sending' : 'restarting', sent, size, error: '' };
+      if (sent < size) setTimeout(step, 800);
+      else setTimeout(() => Object.assign(pod, { version, ota: { ...pod.ota, state: 'done' } }), 2000);
+    };
+    setTimeout(step, 500);
   }
 
   async writeOta(chunk) {
@@ -214,14 +266,14 @@ export class DemoTransport {
     await delay(5);
   }
 
-  async uploadHttp(buffer, onProgress, signal) {
+  async uploadHttp(buffer, onProgress, signal, target) {
     for (let sent = 0; sent < buffer.byteLength; ) {
       signal.throwIfAborted();
       sent = Math.min(buffer.byteLength, sent + 16384);
       await delay(60);
       onProgress(sent);
     }
-    this.install({ bytes: new Uint8Array(buffer), at: buffer.byteLength });
+    this.install({ bytes: new Uint8Array(buffer), at: buffer.byteLength, target });
   }
 }
 

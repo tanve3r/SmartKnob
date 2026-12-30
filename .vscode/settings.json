@@ -1,3 +1,4 @@
 {
-    "cmake.sourceDirectory": "C:/TanUsage/Personal/smart_home_motherboard/NewSmartknob/prototype/firmware"
+    "cmake.sourceDirectory": "C:/TanUsage/Personal/smart_home_motherboard/NewSmartknob/prototype/firmware",
+    "idf.currentSetup": "C:\\esp\\v6.0\\esp-idf"
 }

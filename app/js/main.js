@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (APP) SmartKnob Studio
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APP
+ *
+ *  \brief    SmartKnob Studio source file
+ */
+
 // SmartKnob Studio: connection handling and page switching.
 import { Link } from './link.js';
 import { BleTransport } from './ble.js';
@@ -96,8 +112,8 @@ function welcome() {
     h('div', { class: 'toolbar centre' }, reconnect, connectButton, demoButton),
     supported ? null : h('p', { class: 'bad-text' }, 'This browser has no Web Bluetooth. Open the app in Microsoft Edge or Google Chrome.'),
     h('ol', { class: 'steps' },
-      h('li', {}, 'Power the knob board and keep it within a few metres.'),
-      h('li', {}, 'Turn Bluetooth on in Windows, then press Connect and pick SmartKnob-POC.'),
+      h('li', {}, 'Power the knob and keep it within a few metres.'),
+      h('li', {}, 'Turn Bluetooth on in Windows, then press Connect and pick SmartKnob.'),
       h('li', {}, 'The first time, type the 6-digit code shown on the knob screen (or serial monitor) into the pairing prompt.')));
 }
 
@@ -114,7 +130,7 @@ async function connect(transport, demo = false, link = null) {
     setPill('off', 'Not connected');
     if (error.name === 'NotFoundError') return; // the picker was closed
     if (/GATT|auth|pair|not permitted/i.test(error.message)) {
-      throw new Error(`${error.message}. If pairing failed, remove SmartKnob-POC in Windows Bluetooth settings and try again.`);
+      throw new Error(`${error.message}. If pairing failed, remove the SmartKnob in Windows Bluetooth settings and try again.`);
     }
     throw error;
   }

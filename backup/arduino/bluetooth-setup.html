@@ -1,0 +1,75 @@
+<!--
+*******************************************************************************
+  PROJECT          SmartKnob
+  COMP_ABBREV      (ABK) Arduino Backup
+  AUTHOR           Tanveer
+*******************************************************************************
+-->
+
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartKnob over Bluetooth</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:26rem;margin:auto;padding:1rem}
+button,input,select{font-size:1rem;padding:.45rem;margin:.2rem 0}
+pre{background:#eee;padding:.6rem;white-space:pre-wrap}
+fieldset{margin:1rem 0}
+</style>
+<h2>SmartKnob over Bluetooth</h2>
+<p>Use Chrome or Edge on Android or a computer. The first change asks for the 6-digit code shown on the knob.</p>
+<button id="connect">Connect</button>
+<pre id="state">not connected</pre>
+<div>Speed <button data-level="0">Off</button><button data-level="1">1</button><button data-level="2">2</button>
+<button data-level="3">3</button><button data-level="4">4</button><button data-level="5">5</button>
+<button data-level="6">6</button></div>
+<div><button id="autoOn">Auto on</button><button id="autoOff">Auto off</button></div>
+<fieldset><legend>Wi-Fi setup</legend>
+<input id="ssid" placeholder="network name"><input id="pass" type="password" placeholder="password">
+<button id="saveWifi">Send to knob</button></fieldset>
+<script>
+const SERVICE = '7a1e0001-6c2b-4f7e-9d3a-5b1c0e9f2a10';
+const STATE = '7a1e0002-6c2b-4f7e-9d3a-5b1c0e9f2a10';
+const COMMAND = '7a1e0003-6c2b-4f7e-9d3a-5b1c0e9f2a10';
+const $ = id => document.getElementById(id);
+let state, command, timer;
+
+$('connect').onclick = async () => {
+  try {
+    const device = await navigator.bluetooth.requestDevice({filters: [{services: [SERVICE]}]});
+    device.addEventListener('gattserverdisconnected', () => {
+      clearInterval(timer);
+      $('state').textContent = 'disconnected';
+    });
+    const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
+    state = await service.getCharacteristic(STATE);
+    command = await service.getCharacteristic(COMMAND);
+    clearInterval(timer);
+    timer = setInterval(refresh, 2500);
+    refresh();
+  } catch (error) {
+    $('state').textContent = error.message;
+  }
+};
+
+async function refresh() {
+  try {
+    const text = new TextDecoder().decode(await state.readValue());
+    $('state').textContent = JSON.stringify(JSON.parse(text), null, 2);
+  } catch (error) { /* a write is in progress; try again next time */ }
+}
+
+async function send(body) {
+  if (!command) { $('state').textContent = 'connect first'; return; }
+  try {
+    await command.writeValueWithResponse(new TextEncoder().encode(JSON.stringify(body)));
+  } catch (error) {
+    $('state').textContent = 'write failed: ' + error.message;
+  }
+}
+
+document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => send({level: Number(b.dataset.level)}));
+$('autoOn').onclick = () => send({auto: true});
+$('autoOff').onclick = () => send({auto: false});
+$('saveWifi').onclick = () => send({wifi: {ssid: $('ssid').value, pass: $('pass').value}});
+</script>

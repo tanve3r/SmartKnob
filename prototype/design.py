@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (HWT) Hardware Tools
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Hardware Tools script
+#*******************************************************************************
+
 """Prototype boards built from the parts already in stock (see INVENTORY.md).
 
     python hardware/tools/build.py --design prototype/design.py

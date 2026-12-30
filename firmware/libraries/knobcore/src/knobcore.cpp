@@ -1,5 +1,22 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (KNC) Knob Control Logic
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  LIBRARY
+ *
+ *  \brief    Knob Control Logic source file
+ */
+
 #include "knobcore.h"
 
+#include <stdio.h>
 #include <string.h>
 
 namespace knob {
@@ -158,6 +175,44 @@ KeySequence planRemote(bool wasOn, int lastSpeed, int target, uint16_t learnedMa
   return plan;
 }
 
+void RemoteSender::reset(int level, int lastSpeed) {
+  requested_ = planned_ = level;
+  lastSpeed_ = lastSpeed > 0 ? lastSpeed : 1;
+  plan_.count = 0;
+  index_ = 0;
+  failed_ = false;
+}
+
+void RemoteSender::request(int level, uint32_t nowMs) {
+  if (level == requested_) return;
+  requested_ = level;
+  requestedAt_ = nowMs;
+}
+
+int RemoteSender::next(bool ready, uint16_t learnedMask, uint32_t nowMs) {
+  if (!ready) return -1;
+  if (index_ >= plan_.count) {
+    if (requested_ == planned_ || nowMs - requestedAt_ < SettleMs) return -1;
+    plan_ = planRemote(planned_ > 0, lastSpeed_, requested_, learnedMask);
+    index_ = 0;
+    planned_ = requested_;
+    if (planned_ > 0) lastSpeed_ = planned_;
+  }
+  if (index_ >= plan_.count || nowMs - keyAt_ < KeyGapMs) return -1;
+  keyAt_ = nowMs;
+  return plan_.key[index_];
+}
+
+void RemoteSender::sent(bool delivered) {
+  failed_ = !delivered;
+  if (delivered) index_++;
+}
+
+bool RemoteSender::waiting(bool ready) const {
+  const bool pending = requested_ != planned_ || index_ < plan_.count;
+  return pending && (!ready || failed_);
+}
+
 int activeRule(const Rule *rules, int count, int weekday, int minute) {
   const int yesterday = (weekday + 6) % 7;
   for (int i = 0; i < count; i++) {
@@ -175,6 +230,138 @@ int activeRule(const Rule *rules, int count, int weekday, int minute) {
     if (inside) return i;
   }
   return -1;
+}
+
+void OtaReceiver::fail(const char *reason) {
+  if (state_ == OtaState::Receiving) sink_.abort();
+  state_ = OtaState::Failed;
+  snprintf(error_, sizeof(error_), "%s", reason);
+}
+
+void OtaReceiver::abort() {
+  if (state_ == OtaState::Receiving) fail("timed out");
+}
+
+bool OtaReceiver::handle(Msg type, const uint8_t *payload, size_t len, OtaStatusMsg &reply) {
+  if (type == Msg::OtaBegin) {
+    OtaBeginMsg message;
+    if (len != sizeof(message)) return false;
+    memcpy(&message, payload, sizeof(message));
+    // A repeated request (our reply was lost) must not erase what already arrived.
+    if (!(state_ == OtaState::Receiving && message.size == size_ && offset_ == 0)) {
+      if (state_ == OtaState::Receiving) sink_.abort();
+      size_ = message.size;
+      offset_ = 0;
+      error_[0] = 0;
+      state_ = OtaState::Receiving;
+      if (const char *problem = sink_.begin(size_)) {
+        state_ = OtaState::Failed;
+        snprintf(error_, sizeof(error_), "%s", problem);
+      }
+    }
+  } else if (type == Msg::OtaData) {
+    if (len <= sizeof(uint32_t) || len > sizeof(OtaDataMsg)) return false;
+    uint32_t offset;
+    memcpy(&offset, payload, sizeof(offset));
+    const size_t n = len - sizeof(offset);
+    if (state_ == OtaState::Receiving && offset == offset_) {
+      if (n > size_ - offset_) {
+        fail("too much data");
+      } else if (const char *problem = sink_.write(payload + sizeof(offset), n)) {
+        fail(problem);
+      } else {
+        offset_ += n;
+      }
+    }
+  } else if (type == Msg::OtaEnd) {
+    if (state_ == OtaState::Receiving) {
+      if (offset_ != size_) {
+        fail("incomplete");
+      } else if (const char *problem = sink_.end()) {
+        state_ = OtaState::Failed;
+        snprintf(error_, sizeof(error_), "%s", problem);
+      } else {
+        state_ = OtaState::Done;
+      }
+    }
+  } else if (type == Msg::OtaAbort) {
+    abort();
+    return false;
+  } else {
+    return false;
+  }
+  reply = {};
+  reply.offset = offset_;
+  reply.state = static_cast<uint8_t>(state_);
+  memcpy(reply.error, error_, sizeof(reply.error));
+  if (state_ == OtaState::Idle) snprintf(reply.error, sizeof(reply.error), "no update running");
+  return true;
+}
+
+void OtaSender::begin(uint32_t size, uint32_t nowMs) {
+  active_ = true;
+  done_ = accepted_ = false;
+  sendNow_ = true;
+  size_ = size;
+  offset_ = 0;
+  progressAt_ = nowMs;
+  error_[0] = 0;
+}
+
+void OtaSender::finish(const char *error) {
+  active_ = false;
+  done_ = !error;
+  snprintf(error_, sizeof(error_), "%s", error ? error : "");
+}
+
+OtaSender::Step OtaSender::next(uint32_t nowMs) {
+  Step step;
+  if (!active_) return step;
+  if (nowMs - progressAt_ >= GiveUpMs) {
+    finish("the pod stopped answering");
+    return step;
+  }
+  const bool slow = !accepted_ || offset_ == size_;
+  if (!sendNow_ && nowMs - sentAt_ < (slow ? SlowRetryMs : RetryMs)) return step;
+  sendNow_ = false;
+  sentAt_ = nowMs;
+  step.send = true;
+  step.offset = offset_;
+  if (!accepted_) {
+    step.type = Msg::OtaBegin;
+  } else if (offset_ < size_) {
+    step.type = Msg::OtaData;
+    step.length = size_ - offset_ < OtaChunk ? size_ - offset_ : OtaChunk;
+  } else {
+    step.type = Msg::OtaEnd;
+  }
+  return step;
+}
+
+void OtaSender::status(const OtaStatusMsg &status, uint32_t nowMs) {
+  if (!active_) return;
+  const OtaState state = static_cast<OtaState>(status.state);
+  if (state == OtaState::Failed || state == OtaState::Idle) {
+    char reason[sizeof(status.error) + 1] = {};
+    memcpy(reason, status.error, sizeof(status.error));
+    // Before the pod accepted this update, a report belongs to an earlier one.
+    if (accepted_) finish(reason[0] ? reason : "the pod refused the update");
+    else if (state == OtaState::Failed) finish(reason);
+    return;
+  }
+  if (state == OtaState::Done) {
+    if (accepted_ && offset_ == size_) finish(nullptr);
+    return;
+  }
+  if (!accepted_) {
+    if (status.offset != 0) return;
+    accepted_ = true;
+  } else if (status.offset <= offset_ || status.offset > size_) {
+    return;  // a repeat of something already known
+  }
+  offset_ = status.offset;
+  progressAt_ = nowMs;
+  sendNow_ = true;
 }
 
 size_t encodeFrame(Msg type, uint64_t seq, const void *payload, size_t payloadLen,

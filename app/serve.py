@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (APP) SmartKnob Studio
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      SmartKnob Studio script
+#*******************************************************************************
+
 """Serves SmartKnob Studio to this computer only and opens it in its own window.
 
 Web Bluetooth needs a secure page; http://localhost counts as one.

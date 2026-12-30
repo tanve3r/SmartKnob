@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (KNC) Knob Control Logic
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  LIBRARY
+ *
+ *  \brief    Public definitions and declarations for the Knob Control Logic module
+ */
+
 #pragma once
 // Hardware-independent control logic shared by the knob and the room pod.
 #include <stddef.h>
@@ -115,6 +131,33 @@ struct KeySequence {
 /// `wasOn` / `lastSpeed` describe what we believe the fan is doing.
 KeySequence planRemote(bool wasOn, int lastSpeed, int target, uint16_t learnedMask);
 
+/// Turns speed requests into remote key presses, and holds each one until it can be delivered,
+/// so a change made while the blaster is unreachable is not lost.
+class RemoteSender {
+ public:
+  static constexpr uint32_t SettleMs = 600;  // act after the knob stops turning
+  static constexpr uint32_t KeyGapMs = 400;
+
+  /// What the fan is already doing; nothing is sent for it.
+  void reset(int level, int lastSpeed);
+  void request(int level, uint32_t nowMs);
+  /// The key to send now, or -1. `ready` means the blaster has reported its learned keys.
+  int next(bool ready, uint16_t learnedMask, uint32_t nowMs);
+  /// Whether the key from next() arrived; if not, next() offers it again.
+  void sent(bool delivered);
+  /// True while a change is held back because it cannot be delivered.
+  bool waiting(bool ready) const;
+  /// The speed the fan resumes at when switched on.
+  int lastSpeed() const { return lastSpeed_; }
+
+ private:
+  KeySequence plan_;
+  int index_ = 0;
+  int requested_ = 0, planned_ = 0, lastSpeed_ = 1;
+  uint32_t requestedAt_ = 0, keyAt_ = 0;
+  bool failed_ = false;
+};
+
 // ---------------------------------------------------------------- schedules
 
 enum class RuleAction : uint8_t { Off, FixedSpeed, AutoTemperature };
@@ -136,7 +179,10 @@ int activeRule(const Rule *rules, int count, int weekday, int minute);
 
 // ---------------------------------------------------------------- knob <-> pod protocol
 
-enum class Msg : uint8_t { PairRequest = 1, PairAccept, Telemetry, Send, Learn, LearnResult };
+enum class Msg : uint8_t {
+  PairRequest = 1, PairAccept, Telemetry, Send, Learn, LearnResult,
+  Info, OtaBegin, OtaData, OtaEnd, OtaAbort, OtaStatus
+};
 
 #pragma pack(push, 1)
 struct Header {
@@ -164,6 +210,9 @@ struct LearnResult {
 struct PairAccept {
   uint8_t secret[16];
 };
+struct PodInfo {
+  char version[32];  // the pod's firmware version, zero-terminated
+};
 #pragma pack(pop)
 
 enum TelemetryFlags : uint8_t { FlagCo2Valid = 1, FlagTempValid = 2 };
@@ -171,7 +220,88 @@ enum TelemetryFlags : uint8_t { FlagCo2Valid = 1, FlagTempValid = 2 };
 constexpr uint16_t Magic = 0x4B53;
 constexpr uint8_t ProtocolVersion = 1;
 constexpr size_t TagLen = 8;
-constexpr size_t MaxFrame = 64;
+constexpr size_t MaxFrame = 250;  // the largest ESP-NOW v1 packet
+
+// ---------------------------------------------------------------- pod firmware update
+
+// Stop-and-wait: the knob repeats a message until the pod's status shows it arrived.
+constexpr size_t OtaChunk = 200;
+
+enum class OtaState : uint8_t { Idle, Receiving, Done, Failed };
+
+#pragma pack(push, 1)
+struct OtaBeginMsg {
+  uint32_t size;
+};
+struct OtaDataMsg {
+  uint32_t offset;
+  uint8_t data[OtaChunk];  // only the used bytes are sent
+};
+struct OtaStatusMsg {
+  uint32_t offset;  // bytes stored so far
+  uint8_t state;    // OtaState
+  char error[40];
+};
+#pragma pack(pop)
+
+/// Where the pod writes an incoming image. Each call returns nullptr or a reason.
+struct OtaSink {
+  virtual const char *begin(uint32_t size) = 0;
+  virtual const char *write(const uint8_t *data, size_t len) = 0;
+  virtual const char *end() = 0;
+  virtual void abort() = 0;
+  virtual ~OtaSink() = default;
+};
+
+/// Pod side: applies update messages in order and builds the status to send back.
+class OtaReceiver {
+ public:
+  explicit OtaReceiver(OtaSink &sink) : sink_(sink) {}
+  /// Returns true if `reply` should be sent.
+  bool handle(Msg type, const uint8_t *payload, size_t len, OtaStatusMsg &reply);
+  OtaState state() const { return state_; }
+  /// Gives up on an update that stopped arriving.
+  void abort();
+
+ private:
+  void fail(const char *reason);
+  OtaSink &sink_;
+  OtaState state_ = OtaState::Idle;
+  uint32_t size_ = 0, offset_ = 0;
+  char error_[40] = {};
+};
+
+/// Knob side: decides what to send next and when to give up.
+class OtaSender {
+ public:
+  static constexpr uint32_t RetryMs = 300;
+  static constexpr uint32_t SlowRetryMs = 3000;  // while the pod erases or verifies
+  static constexpr uint32_t GiveUpMs = 30000;
+
+  struct Step {
+    bool send = false;
+    Msg type = Msg::OtaBegin;
+    uint32_t offset = 0;
+    size_t length = 0;  // bytes of the image to put in an OtaData message
+  };
+
+  void begin(uint32_t size, uint32_t nowMs);
+  /// Call often.
+  Step next(uint32_t nowMs);
+  void status(const OtaStatusMsg &status, uint32_t nowMs);
+  void abort() { active_ = false; }
+  bool active() const { return active_; }
+  bool done() const { return done_; }
+  uint32_t sent() const { return offset_; }
+  uint32_t size() const { return size_; }
+  const char *error() const { return error_; }
+
+ private:
+  void finish(const char *error);
+  bool active_ = false, done_ = false, accepted_ = false, sendNow_ = false;
+  uint32_t size_ = 0, offset_ = 0, sentAt_ = 0, progressAt_ = 0;
+  char error_[40] = {};
+};
 
 /// Writes a truncated HMAC of `data` under the 16-byte pairing secret.
 using MacFn = void (*)(const uint8_t *secret, const uint8_t *data, size_t len, uint8_t *tag);

@@ -1,0 +1,9 @@
+# Build output and generated ESP-IDF files
+build/
+sdkconfig
+sdkconfig.old
+
+# Editor and tool files
+.clangd
+prototype/firmware/.vscode/
+__pycache__/

@@ -1,0 +1,6 @@
+[submodule "firmware/third_party/M5GFX"]
+	path = firmware/third_party/M5GFX
+	url = https://github.com/m5stack/M5GFX.git
+[submodule "firmware/third_party/mqtt"]
+	path = firmware/third_party/mqtt
+	url = https://github.com/espressif/esp-mqtt.git

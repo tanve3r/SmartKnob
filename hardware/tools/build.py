@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (HWT) Hardware Tools
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Hardware Tools script
+#*******************************************************************************
+
 """Rebuild everything: schematics, netlist check, PCBs, DRC and fabrication outputs.
 
     python hardware/tools/build.py            full rebuild (re-routes the PCBs)

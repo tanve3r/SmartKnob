@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (APP) SmartKnob Studio
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  APP
+ *
+ *  \brief    SmartKnob Studio source file
+ */
+
 import { h, icon, svg, segmented, toast } from '../ui.js';
 
 const RADIUS = 108;
@@ -18,16 +34,29 @@ export default {
   render(root, app) {
     const set = (params) => app.link.request('set', params).catch((e) => toast(e.message, 'error'));
 
-    const segments = [0, 1, 2, 3].map((i) =>
-      svg('path', { d: arc(i * (SWEEP / 4) + 2, (i + 1) * (SWEEP / 4) - 2), class: 'segment' }));
+    const segments = [];
+    const ring = svg('svg', { viewBox: '0 0 260 260' });
     const fan = icon('fan', 46);
     const temperature = h('div', { class: 'dial-temp' }, '–');
     const caption = h('div', { class: 'dial-caption' }, 'waiting for data');
-    const dial = h('div', { class: 'dial' },
-      svg('svg', { viewBox: '0 0 260 260' }, ...segments),
+    const dial = h('div', { class: 'dial' }, ring,
       h('div', { class: 'dial-centre' }, fan, temperature, caption));
 
-    const speeds = segmented([[0, 'Off'], [1, '1'], [2, '2'], [3, '3'], [4, '4']], (speed) => set({ speed: Number(speed) }));
+    // The number of speeds depends on the fan type, so the ring and buttons are built from the status.
+    const speedBox = h('div');
+    let speeds = null;
+    let max = 0;
+    const setMax = (next) => {
+      if (next === max) return;
+      max = next;
+      segments.splice(0, segments.length, ...Array.from({ length: max }, (_, i) =>
+        svg('path', { d: arc(i * (SWEEP / max) + 2, (i + 1) * (SWEEP / max) - 2), class: 'segment' })));
+      ring.replaceChildren(...segments);
+      speeds = segmented([[0, 'Off'], ...Array.from({ length: max }, (_, i) => [i + 1, String(i + 1)])],
+        (speed) => set({ speed: Number(speed) }));
+      speedBox.replaceChildren(speeds);
+    };
+    setMax(app.status?.max || 4);
     const modes = segmented([['manual', 'Manual'], ['auto', 'Auto'], ['schedule', 'Schedule']], (mode) => set({ mode }));
     const target = h('output', {}, '–');
     const step = (delta) => {
@@ -69,7 +98,7 @@ export default {
       h('div', { class: 'dashboard' },
         h('section', { class: 'card control' },
           dial,
-          h('label', { class: 'field-label' }, 'Fan speed'), speeds,
+          h('label', { class: 'field-label' }, 'Fan speed'), speedBox,
           h('label', { class: 'field-label' }, 'Mode'), modes,
           h('div', { class: 'stepper' },
             h('span', { class: 'field-label' }, 'Target temperature'),
@@ -91,6 +120,7 @@ export default {
     let drawn = 0;
     this.update = (s) => {
       if (!s) return;
+      setMax(s.max || 4);
       temperature.textContent = s.t !== undefined ? `${s.t.toFixed(1)}°` : '–';
       caption.textContent = s.speed ? `Speed ${s.speed} of ${s.max}` : 'Fan off';
       segments.forEach((segment, i) => segment.classList.toggle('on', i < s.speed));
@@ -105,12 +135,13 @@ export default {
       banner.className = `banner ${state}`;
       bannerText.replaceChildren(
         h('strong', {}, { none: 'No CO₂ sensor', bad: 'Open the windows!', warn: 'Getting stuffy', good: 'Air is good' }[state]),
-        h('span', {}, { none: 'Air warnings start once the SCD41 is connected.', bad: `CO₂ is ${s.co2} ppm; fresh air is needed.`,
+        h('span', {}, { none: 'Air warnings start once the CO₂ sensor reports.', bad: `CO₂ is ${s.co2} ppm; fresh air is needed.`,
           warn: `CO₂ is ${s.co2} ppm. Consider opening a window soon.`, good: `CO₂ is ${s.co2} ppm.` }[state]));
       snooze.hidden = !bad;
 
       tiles.humidity.value.textContent = s.h !== undefined ? `${s.h}%` : '–';
-      tiles.humidity.sub.textContent = s.h === undefined ? 'no BME280' : s.h > 70 ? 'humid' : s.h < 35 ? 'dry' : 'comfortable';
+      tiles.humidity.sub.textContent = s.h === undefined ? (s.pod && !s.pod.online ? 'room pod offline' : 'no sensor')
+        : s.h > 70 ? 'humid' : s.h < 35 ? 'dry' : 'comfortable';
       tiles.co2.value.textContent = s.co2 ?? '–';
       tiles.co2.sub.textContent = s.co2 ? `ppm · ${s.air.toLowerCase()}` : 'no sensor';
       tiles.co2.element.dataset.state = state;
@@ -161,7 +192,8 @@ function drawChart(box, samples, minutes) {
   };
   const temp = scale(data.map((s) => s.t), 1, 4);
   const co2 = scale(data.map((s) => s.co2), 100, 400);
-  const speedY = (v) => H - B - (v / 4) * 50;
+  const fastest = Math.max(4, ...data.map((s) => s.speed));
+  const speedY = (v) => H - B - (v / fastest) * 50;
   const line = (key, axis) => data.filter((s) => s[key] !== null).map((s) => `${x(s.at).toFixed(1)},${axis.y(s[key]).toFixed(1)}`).join(' ');
   const area = `${L},${H - B} ${data.map((s) => `${x(s.at).toFixed(1)},${speedY(s.speed)}`).join(' ')} ${x(data.at(-1).at)},${H - B}`;
   const text = (tx, ty, value, anchor) => {

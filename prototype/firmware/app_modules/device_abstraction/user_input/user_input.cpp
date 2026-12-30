@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (UIN) User Input
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  DEVICE_ABSTRACTION
+ *
+ *  \brief    User Input source file
+ */
+
 // Knob: turn and press. BTN: back. DevKit BOOT: short = next, long = select/back.
 // Serial (115200): n/p = turn, e = select, b = back.
 #include "user_input.h"

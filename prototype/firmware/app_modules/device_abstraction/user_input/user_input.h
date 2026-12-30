@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (UIN) User Input
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  DEVICE_ABSTRACTION
+ *
+ *  \brief    Public definitions and declarations for the User Input module
+ */
+
 #pragma once
 
 /// One poll of the knob, buttons and serial console.

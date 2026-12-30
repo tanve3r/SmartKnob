@@ -1,3 +1,19 @@
+/*******************************************************************************
+ *  PROJECT          SmartKnob
+ *  COMP_ABBREV      (TRI) TRIAC Driver
+ *  AUTHOR           Tanveer
+ ******************************************************************************/
+
+/******************************************************************************/
+/* DOCUMENTATION                                                              */
+/******************************************************************************/
+/** \file
+ *
+ *  \ingroup  DEVICE_DRIVERS
+ *
+ *  \brief    Public definitions and declarations for the TRIAC Driver module
+ */
+
 #pragma once
 #include <stdint.h>
 

@@ -10,15 +10,15 @@ A replacement for a 230 V fan regulator. It has a rotary knob with a round displ
 
 ## Start with the prototype
 
-Test on the large [prototype boards](prototype/README.md) first, using parts you already own ([inventory](prototype/INVENTORY.md)). The [step-by-step guide](prototype/STEP_BY_STEP.md) says what to order, flash and test. The [laptop app](app/README.md) controls the prototype and updates it over the air.
+Test on the large [prototype boards](prototype/README.md) first, using parts you already own ([inventory](prototype/INVENTORY.md)). The [step-by-step guide](prototype/STEP_BY_STEP.md) says what to order, flash and test. The [laptop app](app/README.md) controls the prototype and the final product, and updates them over the air.
 
 ## How it fits together
 
-![Final product block diagram](docs/images/block-final-product.png)
+![Final product block diagram](docs/images/final/block-diagram.png)
 
-![Concept illustration, not to scale](docs/images/final-product-concept.png)
+![Concept illustration, not to scale](docs/images/final/product-concept.png)
 
-*Concept illustration: the real Dial is 51 mm wide and the pod case 73 × 57 mm.* Printable cases: [render](docs/images/enclosures.png). Board images: fan driver [top](docs/images/final-fan-driver-top.png) / [bottom](docs/images/final-fan-driver-bottom.png), room pod [top](docs/images/final-room-pod-top.png) / [bottom](docs/images/final-room-pod-bottom.png).
+*Concept illustration: the real Dial is 51 mm wide and the pod case 73 × 57 mm.* Printable cases: [render](docs/images/final/enclosures.png). Board images: fan driver [top](docs/images/final/fan-driver-top.png) / [bottom](docs/images/final/fan-driver-bottom.png), room pod [top](docs/images/final/room-pod-top.png) / [bottom](docs/images/final/room-pod-bottom.png). Firmware: [layer diagram](docs/images/final/firmware-layers.png).
 
 The sensors are not in the switch box on purpose: heat and still air there would give wrong temperature and CO2 readings. The infrared LEDs also need to see the fan.
 
@@ -49,10 +49,11 @@ The sensors are not in the switch box on purpose: heat and still air there would
 | [hardware/tools](hardware/tools) | Scripts that generate both boards from [design.py](hardware/tools/design.py) |
 | [prototype](prototype) | Proof-of-concept boards, their ESP-IDF firmware, inventory |
 | [app](app) | SmartKnob Studio, the laptop app for the prototype (Bluetooth, Wi-Fi setup, schedules, updates) |
-| [firmware](firmware) | Product firmware: `knob` and `pod` Arduino sketches, shared library, logic tests |
+| [firmware](firmware) | Product firmware (ESP-IDF): [dial](firmware/dial) knob, [room_pod](firmware/room_pod), shared code, logic tests |
+| [backup/arduino](backup/arduino/README.md) | The first, Arduino version of the product firmware, kept as a backup |
 | [mechanical](mechanical) | Printable enclosures (STL) and their generator |
-| [tools](tools) | Firmware build script, Bluetooth setup page |
-| [docs](docs) | [Ordering](docs/ORDERING.md) · [Install and safety](docs/INSTALL_AND_SAFETY.md) · [Setup](docs/SETUP.md) · [Design notes](docs/DESIGN.md) |
+| [tools](tools) | Firmware build script |
+| [docs](docs) | [Ordering](docs/ORDERING.md) · [Install and safety](docs/INSTALL_AND_SAFETY.md) · [Setup](docs/SETUP.md) · [Design notes](docs/DESIGN.md) · [License review](docs/LICENSE_REVIEW.md) |
 
 ## Suggested order
 
@@ -66,7 +67,8 @@ The sensors are not in the switch box on purpose: heat and still air there would
 ```
 python hardware/tools/build.py            # schematics, PCBs, checks, Gerbers (needs KiCad 10)
 python hardware/tools/build.py --export   # after editing a board by hand in KiCad
-python tools/build_firmware.py            # logic tests + compile (needs g++, Arduino, ESP32 core 3.3)
+git submodule update --init               # once: the M5GFX and MQTT libraries
+python tools/build_firmware.py            # logic tests + build knob and pod (ESP-IDF 6.0 terminal, g++)
 ```
 
 A full `build.py` run overwrites the schematics and PCBs, including any hand edits. Use `--export` to keep them.

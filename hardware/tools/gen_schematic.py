@@ -1,3 +1,11 @@
+#*******************************************************************************
+#  PROJECT          SmartKnob
+#  COMP_ABBREV      (HWT) Hardware Tools
+#  AUTHOR           Tanveer
+#*******************************************************************************
+#  Description      Hardware Tools script
+#*******************************************************************************
+
 """Generate KiCad schematics from a board design file (run with any Python 3).
 
 The design is hardware/tools/design.py unless BOARD_DESIGN names another file.
